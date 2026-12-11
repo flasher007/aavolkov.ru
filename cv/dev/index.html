@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Александр Волков — Senior Rust / Blockchain Engineer</title>
+  <meta name="description" content="Александр Волков — Senior Rust / Blockchain Engineer, 10+ лет в разработке. Торговые ядра, perpetual DEX, индексеры блокчейн-данных на Rust и Go.">
+  <meta name="author" content="Александр Волков">
+  <link rel="canonical" href="https://aavolkov.ru/cv/dev/">
+  <link rel="alternate" hreflang="ru" href="https://aavolkov.ru/cv/dev/">
+  <link rel="alternate" hreflang="en" href="https://aavolkov.ru/en/cv/dev/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Александр Волков — Senior Rust / Blockchain Engineer">
+  <meta property="og:description" content="Торговые ядра, perpetual DEX, индексеры блокчейн-данных на Rust и Go.">
+  <meta property="og:url" content="https://aavolkov.ru/cv/dev/">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234338ca'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>AV</text></svg>">
+  <link rel="stylesheet" href="/cv/assets/cv.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Александр Волков",
+    "jobTitle": "Senior Rust / Blockchain Engineer",
+    "url": "https://aavolkov.ru/cv/dev/",
+    "address": [{ "@type": "PostalAddress", "addressCountry": "RU" }, { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" }],
+    "sameAs": ["https://t.me/cryptovolk", "https://github.com/flasher007", "https://gitlab.com/flasher007"],
+    "knowsAbout": ["Rust", "Tokio", "Go", "TypeScript", "NestJS", "PostgreSQL", "ClickHouse", "Kafka", "Ethereum", "Solana", "Solidity", "DeFi", "Perpetual DEX"]
+  }
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="topbar-logo" href="/">Александр Волков</a>
+  <nav class="topbar-nav" aria-label="Разделы">
+    <a href="#summary">Обо мне</a>
+    <a href="#skills">Навыки</a>
+    <a href="#experience">Опыт</a>
+    <a href="#education">Образование</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="switch" role="navigation" aria-label="Язык">
+      <a href="/cv/dev/" aria-current="page" lang="ru">RU</a>
+      <a href="/en/cv/dev/" lang="en">EN</a>
+    </div>
+    <button class="btn" type="button" onclick="window.print()" title="Сохранить как PDF через диалог печати">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+      PDF
+    </button>
+  </div>
+</header>
+
+<main class="sheet">
+  <header class="cv-header">
+    <h1>Александр Волков</h1>
+    <p class="cv-title">Senior Rust Engineer | DeFi и торговые системы | Solana / EVM</p>
+    <address class="cv-contacts">
+      <span>Россия / Дубай</span><span class="sep">|</span>
+      <a href="https://t.me/cryptovolk">t.me/cryptovolk</a><span class="sep">|</span>
+      <a href="https://github.com/flasher007">github.com/flasher007</a>
+    </address>
+  </header>
+
+  <section class="section summary" id="summary">
+    <h2 class="section-title">Обо мне</h2>
+    <p>Пишу на Rust торговые системы и блокчейн-инфраструктуру: торговые ядра perpetual DEX, исполнение ордеров и ликвидации, индексацию on-chain событий в Solana и EVM-сетях, рыночные данные в реальном времени.</p>
+    <h3>Достижения</h3>
+    <ul class="achievements">
+      <li>Вывел perpetual DEX в продакшен за <b>2 месяца</b> — Base и Ethereum mainnet, залог в USDC.</li>
+      <li>Спроектировал торговое ядро на Rust и перевожу на него торги с Go-движка <b>без остановки биржи</b>.</li>
+      <li>Переписал исполнитель ордеров на Rust — обработка ордербука <b>в 5 раз быстрее</b>.</li>
+      <li>Сократил базу мониторинга балансов с <b>300 ГБ до 3 ГБ</b>.</li>
+    </ul>
+    <p>10+ лет в разработке, в блокчейне с 2017 года. Был CTO, поэтому отвечаю не только за код, но и за эксплуатацию: метрики, разбор инцидентов, регламенты восстановления.</p>
+  </section>
+
+  <section class="section" id="skills">
+    <h2 class="section-title">Навыки</h2>
+    <dl class="skills">
+      <dt>Языки</dt><dd>Rust (Tokio, async), Go, TypeScript / Node.js (NestJS), Solidity; ранее PHP, Python</dd>
+      <dt>Торговые системы</dt><dd>Исполнение ордеров, ордербук, ликвидации, mark price, ценовые оракулы, OHLCV-свечи, торговые метрики</dd>
+      <dt>Блокчейн</dt><dd>Solana (Geyser gRPC, Anchor), EVM (Ethereum, BSC, Base), Cosmos; Foundry; индексация событий, мониторинг балансов, Merkle proof of reserves</dd>
+      <dt>Данные и очереди</dt><dd>PostgreSQL, TimescaleDB, ClickHouse, Redis, Kafka, RabbitMQ</dd>
+      <dt>API</dt><dd>REST, WebSocket, JSON-RPC, gRPC, MCP</dd>
+      <dt>Инфраструктура</dt><dd>Docker, Kubernetes (AWS EKS), Pulumi, Argo CD, CI/CD, Prometheus, Grafana, Loki</dd>
+    </dl>
+  </section>
+
+  <section class="section" id="experience">
+    <h2 class="section-title">Опыт работы</h2>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">AgentDex</div>
+        <div class="job-dates">дек 2025 — н.в.</div>
+      </div>
+      <div class="job-role">CTO (hands-on)</div>
+      <p class="job-ctx">Децентрализованная биржа бессрочных фьючерсов. Base и Ethereum mainnet, залог в USDC.</p>
+      <ul>
+        <li>Вывел MVP на торговом движке Go в продакшен за <b>2 месяца</b>.</li>
+        <li>Спроектировал новое торговое ядро на Rust и веду его разработку. Ключевые торговые сценарии покрыты автотестами, торги переводятся с Go-движка поэтапно, <b>без остановки биржи</b>.</li>
+        <li>Спроектировал проверяемый вывод средств: сверка балансов, <b>дерево Меркла с суммами</b>, публикация корня в блокчейне.</li>
+        <li>Разобрал и устранил сбои в продакшене: обработка событий Kafka, данные стакана и расчёт mark price, исчерпание памяти в WebSocket-шлюзе. По итогам — регламенты восстановления сервисов и данных.</li>
+        <li><b>MCP-сервер</b> для подключения торговых ИИ-агентов к бирже.</li>
+        <li>Инфраструктура на AWS EKS с раздельными dev- и prod-кластерами: Pulumi, Argo CD, Prometheus, Grafana, Loki.</li>
+      </ul>
+      <div class="tags"><span>Rust</span><span>Go</span><span>Kafka</span><span>PostgreSQL</span><span>ClickHouse</span><span>Redis</span><span>Solidity</span><span>Foundry</span><span>Kubernetes</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">Meme &amp; social trading</div>
+        <div class="job-dates">июл 2025 — ноя 2025</div>
+      </div>
+      <div class="job-role">Tech Lead</div>
+      <p class="job-ctx">Терминал для торговли мем-токенами: графики, скринер, потоковые рыночные данные.</p>
+      <ul>
+        <li>Написал на Rust (Tokio) сервис индексации on-chain событий из <b>Solana и EVM-сетей (Ethereum, BSC, Base)</b>: поток событий → разбор сделок → агрегация → API терминала.</li>
+        <li>Обработка построена на асинхронных пайплайнах: независимые процессоры и агрегаторы работают параллельно, медленный этап не блокирует остальные.</li>
+        <li>Из потока сделок в реальном времени собираются <b>OHLCV-свечи</b> и торговые метрики токенов; временные ряды хранятся в TimescaleDB.</li>
+        <li>Бэкенд скринера: фильтрация и ранжирование токенов по рыночным показателям, Dexscreener как дополнительный источник данных.</li>
+        <li>REST API для запросов и WebSocket-стримы для графиков и скринера.</li>
+      </ul>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>Solana</span><span>EVM</span><span>PostgreSQL</span><span>TimescaleDB</span><span>WebSocket</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company"><a href="https://zeustrade.io">ZeusTrade</a></div>
+        <div class="job-dates">июн 2024 — июл 2025</div>
+      </div>
+      <div class="job-role">CTO</div>
+      <p class="job-ctx">Perpetual DEX. Команда из 5 человек.</p>
+      <ul>
+        <li>Спроектировал микросервисную архитектуру и написал ключевые сервисы: исполнение ордеров, ликвидации, работа с ценовыми оракулами.</li>
+        <li>Переписал исполнитель ордеров на Rust (Tokio) — обработка ордербука <b>в 5 раз быстрее</b>.</li>
+        <li>Устранил перебои в работе системы; настроил RabbitMQ, PostgreSQL, метрики и CI/CD.</li>
+      </ul>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>NestJS</span><span>RabbitMQ</span><span>PostgreSQL</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">Собственные проекты</div>
+        <div class="job-dates">янв 2025 — май 2025</div>
+      </div>
+      <div class="job-role">Blockchain Engineer</div>
+      <p class="job-ctx">Торговые инструменты и бэкенд на Solana.</p>
+      <ul>
+        <li>Торговый бот для мем-токенов: поток транзакций через <b>Geyser gRPC</b>, поиск новых токенов через Dexscreener, отсев скама через RugCheck.</li>
+        <li>Бэкенд для проекта на Solana (NDA): разбор данных программ через Anchor, система наград, API.</li>
+      </ul>
+      <div class="tags"><span>Rust</span><span>Solana</span><span>Geyser gRPC</span><span>Anchor</span><span>RabbitMQ</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company"><a href="https://unspent.io">Unspent.io</a></div>
+        <div class="job-dates">июн 2022 — июн 2024</div>
+      </div>
+      <div class="job-role">Senior Blockchain Engineer</div>
+      <ul>
+        <li>Перевёл систему с монолита на микросервисы.</li>
+        <li>Переписал на Rust мониторинг балансов в сетях <b>Ethereum, Solana и Cosmos</b>.</li>
+        <li>Переработал схему хранения: база уменьшилась с <b>300 ГБ до 3 ГБ</b>, снизились издержки.</li>
+        <li>Асинхронная обработка, подписки, REST и WebSocket API.</li>
+      </ul>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>NestJS</span><span>ClickHouse</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">NFT marketplace</div>
+        <div class="job-dates">фев 2022 — июн 2022</div>
+      </div>
+      <div class="job-role">CTO</div>
+      <p class="job-ctx">NFT-маркетплейс для музеев и художников.</p>
+      <ul>
+        <li>Собрал команду из 8 человек, подготовил ТЗ, спроектировал микросервисную архитектуру, разрабатывал бэкенд.</li>
+      </ul>
+      <div class="tags"><span>NestJS</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">YAY Games</div>
+        <div class="job-dates">ноя 2021 — мар 2022</div>
+      </div>
+      <div class="job-role">Senior Node.js Developer</div>
+      <ul>
+        <li>Кабинет для проведения IGO; API кабинета игры Bold Point.</li>
+        <li>NFT-маркетплейс: работа со смарт-контрактами, воркеры обработки заказов.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">Pichains.io и собственные проекты</div>
+        <div class="job-dates">апр 2021 — ноя 2021</div>
+      </div>
+      <div class="job-role">Руководитель проекта, Node.js-разработчик</div>
+      <ul>
+        <li>Pichains.io — универсальный API-шлюз к блокчейнам: JSON-RPC по HTTPS, запросы и подписки. Идея, реализация, запуск MVP.</li>
+        <li>Многопоточный бот для IDO на Uniswap и PancakeSwap: ожидание ликвидности, покупка, мониторинг цены, автоматическая фиксация прибыли.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section early">
+    <h2 class="section-title">Ранний опыт</h2>
+    <article class="job">
+      <div class="job-head"><div class="job-company">Мир Данных ИТ</div><div class="job-dates">ноя 2020 — апр 2021</div></div>
+      <div class="job-role">Senior Node.js Developer</div>
+      <p>Маркетплейс на NestJS и Hyperledger.</p>
+    </article>
+    <article class="job">
+      <div class="job-head"><div class="job-company">Криптовалютный кошелёк</div><div class="job-dates">июл 2020 — ноя 2020</div></div>
+      <div class="job-role">Senior Node.js Developer</div>
+      <p>Интеграция <b>30+ блокчейнов</b>: ноды в Docker, клиенты к API нод, генерация кошельков, балансы, токены, история транзакций, отправка средств. ALGO, BNB, BCH, Cardano, Cosmos, Polkadot, Monero, Ripple, Tezos, Tron, Stellar и другие.</p>
+    </article>
+    <article class="job">
+      <div class="job-head"><div class="job-company">Программный продукт</div><div class="job-dates">авг 2018 — июл 2020</div></div>
+      <div class="job-role">Node.js-разработчик</div>
+      <p>Подключение кошельков ZEC, XMR, EOS и др. по JSON-RPC, приём и вывод средств; площадка для трейдеров (Node.js, React, PostgreSQL); тесты кошельков на Jest; API на NestJS, TypeORM, MongoDB.</p>
+    </article>
+    <article class="job">
+      <div class="job-head"><div class="job-company">The Token Fund</div><div class="job-dates">июн 2017 — июл 2018</div></div>
+      <div class="job-role">Ведущий backend-разработчик</div>
+      <p>Кабинет инвестора, процессинг платежей в Bitcoin и Ethereum, web3, Truffle. PHP/Laravel, Node.js, Python.</p>
+    </article>
+    <article class="job">
+      <div class="job-head"><div class="job-company">VseMayki.ru</div><div class="job-dates">мар 2016 — июн 2017</div></div>
+      <div class="job-role">PHP-разработчик</div>
+      <p>Микросервисы на Yii2 и Laravel: файловый менеджер, прототип каталога.</p>
+    </article>
+  </section>
+
+  <section class="section" id="education">
+    <h2 class="section-title">Образование и языки</h2>
+    <div class="two-col">
+      <ul class="plain">
+        <li><b>НГТУ, Новосибирск</b> — прикладная математика и информатика, 2007</li>
+        <li><b>Moscow Coding School</b> — «Программирование блокчейн-приложений»</li>
+      </ul>
+      <ul class="plain">
+        <li><b>Русский</b> — родной</li>
+        <li><b>Английский</b></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">© Александр Волков</footer>
+</body>
+</html>

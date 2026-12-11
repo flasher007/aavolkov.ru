@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aleksandr Volkov — CTO</title>
+  <meta name="description" content="Aleksandr Volkov — CTO with 10+ years in software engineering. Builds teams from scratch and ships trading systems to production: perpetual DEX, Rust and Go trading engines, blockchain infrastructure.">
+  <meta name="author" content="Aleksandr Volkov">
+  <link rel="canonical" href="https://aavolkov.ru/en/cv/cto/">
+  <link rel="alternate" hreflang="ru" href="https://aavolkov.ru/cv/cto/">
+  <link rel="alternate" hreflang="en" href="https://aavolkov.ru/en/cv/cto/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Aleksandr Volkov — CTO">
+  <meta property="og:description" content="Builds teams from scratch and ships trading systems to production: perpetual DEX, Rust/Go, blockchain.">
+  <meta property="og:url" content="https://aavolkov.ru/en/cv/cto/">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234338ca'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>AV</text></svg>">
+  <link rel="stylesheet" href="/cv/assets/cv.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Aleksandr Volkov",
+    "jobTitle": "CTO",
+    "url": "https://aavolkov.ru/en/cv/cto/",
+    "address": [{ "@type": "PostalAddress", "addressCountry": "RU" }, { "@type": "PostalAddress", "addressLocality": "Dubai", "addressCountry": "AE" }],
+    "sameAs": ["https://t.me/cryptovolk", "https://github.com/flasher007", "https://gitlab.com/flasher007"],
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Novosibirsk State Technical University" }
+  }
+  </script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="topbar-logo" href="/en/">Aleksandr Volkov</a>
+  <nav class="topbar-nav" aria-label="Sections">
+    <a href="#summary">Summary</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Expertise</a>
+    <a href="#education">Education</a>
+  </nav>
+  <div class="topbar-right">
+    <div class="switch" role="navigation" aria-label="Language">
+      <a href="/cv/cto/" lang="ru">RU</a>
+      <a href="/en/cv/cto/" aria-current="page" lang="en">EN</a>
+    </div>
+    <button class="btn" type="button" onclick="window.print()" title="Save as PDF via the print dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+      PDF
+    </button>
+  </div>
+</header>
+
+<main class="sheet">
+  <header class="cv-header">
+    <h1>Aleksandr Volkov</h1>
+    <p class="cv-title">CTO | Perpetual DEX | Trading Systems in Rust &amp; Go</p>
+    <address class="cv-contacts">
+      <span>Russia / Dubai</span><span class="sep">|</span>
+      <a href="https://t.me/cryptovolk">t.me/cryptovolk</a><span class="sep">|</span>
+      <a href="https://github.com/flasher007">github.com/flasher007</a>
+    </address>
+  </header>
+
+  <section class="section summary" id="summary">
+    <h2 class="section-title">Summary</h2>
+    <p>CTO in crypto trading: I build engineering teams from scratch, design trading systems and take them to production. I own hiring, architecture, planning, infrastructure and operations, and stay hands-on with the system core.</p>
+    <h3>Achievements</h3>
+    <ul class="achievements">
+      <li>Took a perpetual DEX to production in <b>2 months</b> — Base and Ethereum mainnet, USDC collateral.</li>
+      <li>Built three teams from scratch: <b>10 engineers</b> at AgentDex (hired every one personally), 8 at an NFT marketplace, 4 at Pichains.io.</li>
+      <li>Led the migration of trading from a Go engine to a Rust core <b>with zero downtime</b>.</li>
+      <li><b>5× faster</b> order book processing (ZeusTrade); database cut from <b>300 GB to 3 GB</b> (Unspent.io).</li>
+    </ul>
+    <p>10+ years in software engineering, in blockchain since 2017. Grew from developer to CTO.</p>
+  </section>
+
+  <section class="section" id="experience">
+    <h2 class="section-title">Experience</h2>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">AgentDex</div>
+        <div class="job-dates">Dec 2025 — present</div>
+      </div>
+      <div class="job-role">Chief Technology Officer</div>
+      <p class="job-ctx">Decentralized perpetual futures exchange. Base and Ethereum mainnet, USDC collateral. Responsible for hiring, architecture, planning and operations.</p>
+      <ul>
+        <li>Built a team of <b>10 engineers</b>, hiring every one personally. Shipped the MVP on a Go trading engine to production in <b>2 months</b>.</li>
+        <li>Designed the architecture of a new Rust trading engine and lead its development. Key trading scenarios are covered by automated tests; trading moves off Go in stages, <b>with zero downtime</b>.</li>
+        <li>Set up infrastructure on AWS EKS with separate dev and prod clusters: Pulumi for IaC, Argo CD for deployments, Prometheus, Grafana and Loki for monitoring.</li>
+        <li>Led production incident response: Kafka event processing, order book data and mark price calculation, memory exhaustion in the WebSocket gateway. Introduced service and data recovery runbooks.</li>
+        <li>Designed verifiable withdrawals: balance reconciliation, a Merkle sum tree, root published on-chain.</li>
+        <li>Led the AI trading agent integration: the team built an <b>MCP server</b> that connects AI clients to the exchange.</li>
+        <li>Introduced phased planning and definition-of-done criteria in Linear; brought AI tools into development.</li>
+      </ul>
+      <div class="tags"><span>Rust</span><span>Go</span><span>PostgreSQL</span><span>ClickHouse</span><span>Redis</span><span>Kafka</span><span>Solidity</span><span>Foundry</span><span>Next.js</span><span>AWS EKS</span><span>Pulumi</span><span>Argo CD</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">Meme &amp; social trading</div>
+        <div class="job-dates">Jul 2025 — Nov 2025</div>
+      </div>
+      <div class="job-role">Tech Lead</div>
+      <p class="job-ctx">Memecoin trading terminal: charts, screener, streaming market data.</p>
+      <ul>
+        <li>Designed and built a Rust service that indexes on-chain events from <b>Solana and EVM chains (Ethereum, BSC, Base)</b>: event stream → trade parsing → aggregation → terminal API, with processors running in parallel on async pipelines.</li>
+        <li>Real-time OHLCV candles and trading metrics (TimescaleDB); screener backend with token filtering and ranking, Dexscreener integration.</li>
+        <li>REST API and WebSocket streams for the terminal.</li>
+      </ul>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>Solana</span><span>EVM</span><span>TimescaleDB</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company"><a href="https://zeustrade.io">ZeusTrade</a></div>
+        <div class="job-dates">Jun 2024 — Jul 2025</div>
+      </div>
+      <div class="job-role">CTO</div>
+      <p class="job-ctx">Perpetual DEX. Team of 5.</p>
+      <ul>
+        <li>Designed the microservice architecture; built order execution, liquidations and price oracle services.</li>
+        <li>Rewrote the order executor in Rust (Tokio) — <b>5× faster</b> order book processing; eliminated system outages.</li>
+        <li>Set up the process: task allocation, code review, CI/CD, metrics.</li>
+      </ul>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>NestJS</span><span>RabbitMQ</span><span>PostgreSQL</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company"><a href="https://unspent.io">Unspent.io</a></div>
+        <div class="job-dates">Jun 2022 — Jun 2024</div>
+      </div>
+      <div class="job-role">Senior Blockchain Engineer</div>
+      <ul>
+        <li>Migrated the system from a monolith to microservices; rewrote balance monitoring for Ethereum, Solana and Cosmos in Rust.</li>
+        <li>Redesigned the storage schema: database reduced from <b>300 GB to 3 GB</b>, lowering costs.</li>
+      </ul>
+      <div class="tags"><span>Rust</span><span>NestJS</span><span>ClickHouse</span><span>PostgreSQL</span><span>RabbitMQ</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">NFT marketplace</div>
+        <div class="job-dates">Feb 2022 — Jun 2022</div>
+      </div>
+      <div class="job-role">CTO</div>
+      <p class="job-ctx">NFT marketplace for museums and artists.</p>
+      <ul>
+        <li>Built an <b>8-person</b> team from scratch: backend, frontend, designer, QA, translator.</li>
+        <li>Wrote the full specification and task breakdown; designed the microservice architecture and infrastructure.</li>
+        <li>Introduced planning, prioritization and code review; worked with the business side; wrote backend code.</li>
+      </ul>
+      <div class="tags"><span>NestJS</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span></div>
+    </article>
+
+    <article class="job">
+      <div class="job-head">
+        <div class="job-company">Pichains.io</div>
+        <div class="job-dates">Apr 2021 — Nov 2021</div>
+      </div>
+      <div class="job-role">Project Lead</div>
+      <p class="job-ctx">Universal blockchain API gateway: JSON-RPC over HTTPS, requests and subscriptions.</p>
+      <ul>
+        <li>Came up with the product, wrote the specification, built a 4-person team (backend, frontend, designer, translator) and launched the MVP.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="section early">
+    <h2 class="section-title">Earlier Experience</h2>
+    <article class="job">
+      <div class="job-head"><div class="job-company">YAY Games · Mir Dannykh IT · Crypto wallet · Programmny Produkt</div><div class="job-dates">Aug 2018 — Mar 2022</div></div>
+      <div class="job-role">Senior Node.js Developer</div>
+      <p>NFT marketplaces and an IGO launchpad; multi-currency wallet with 30+ blockchain integrations; trading platform, deposits and withdrawals.</p>
+    </article>
+    <article class="job">
+      <div class="job-head"><div class="job-company">The Token Fund · VseMayki.ru</div><div class="job-dates">Mar 2016 — Jul 2018</div></div>
+      <div class="job-role">Lead Backend Developer · PHP Developer</div>
+      <p>Investor dashboard, Bitcoin and Ethereum payment processing; microservices on Yii2 and Laravel.</p>
+    </article>
+  </section>
+
+  <section class="section" id="skills">
+    <h2 class="section-title">Expertise</h2>
+    <dl class="skills">
+      <dt>Leadership</dt><dd>Hiring and building teams from scratch, planning and definition of done, code review, working with business stakeholders, incident management</dd>
+      <dt>Architecture</dt><dd>Trading engines, liquidations, oracles, event-driven systems, microservices, zero-downtime migrations</dd>
+      <dt>Backend</dt><dd>Rust (Tokio), Go, TypeScript (NestJS), PostgreSQL, ClickHouse, TimescaleDB, Redis, Kafka, RabbitMQ</dd>
+      <dt>Blockchain</dt><dd>Solana, EVM (Ethereum, BSC, Base), Cosmos; Solidity, Foundry; indexing, proof of reserves</dd>
+      <dt>Infrastructure</dt><dd>AWS EKS, Kubernetes, Pulumi, Argo CD, CI/CD, Prometheus, Grafana, Loki</dd>
+      <dt>AI</dt><dd>MCP servers for AI agents, AI tooling in development</dd>
+    </dl>
+  </section>
+
+  <section class="section" id="education">
+    <h2 class="section-title">Education &amp; Languages</h2>
+    <div class="two-col">
+      <ul class="plain">
+        <li><b>Novosibirsk State Technical University</b> — Applied Mathematics and Computer Science, 2007</li>
+        <li><b>Moscow Coding School</b> — Blockchain Application Development</li>
+      </ul>
+      <ul class="plain">
+        <li><b>Russian</b> — native</li>
+        <li><b>English</b></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">© Aleksandr Volkov</footer>
+</body>
+</html>
