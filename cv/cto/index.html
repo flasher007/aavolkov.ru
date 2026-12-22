@@ -71,6 +71,7 @@
       <li>Собрал с нуля три команды: <b>10 человек</b> в AgentDex (всех нанял лично), 8 — в NFT-маркетплейсе, 4 — в Pichains.io.</li>
       <li>Запустил переход торгов с Go-движка на ядро на Rust <b>без остановки биржи</b>.</li>
       <li>Ускорил обработку ордербука <b>в 5 раз</b> (ZeusTrade); сократил базу с <b>300 ГБ до 3 ГБ</b> (Unspent.io).</li>
+      <li>Спроектировал финансовое ядро платформы виртуальных банковских карт: <b>двойная запись</b>, автоматическая сверка балансов, защита от повторных списаний.</li>
     </ul>
     <p>10+ лет в разработке, в блокчейне с 2017 года. Прошёл путь от разработчика до CTO.</p>
   </section>
@@ -99,17 +100,18 @@
 
     <article class="job">
       <div class="job-head">
-        <div class="job-company">Meme &amp; social trading</div>
+        <div class="job-company">RiseCard</div>
         <div class="job-dates">июл 2025 — ноя 2025</div>
       </div>
-      <div class="job-role">Tech Lead</div>
-      <p class="job-ctx">Терминал для торговли мем-токенами: графики, скринер, потоковые рыночные данные.</p>
+      <div class="job-role">Tech Lead / Senior Rust Engineer</div>
+      <p class="job-ctx">Финтех-платформа для выпуска виртуальных банковских карт, пополнения счетов и управления платежами через Telegram Mini App.</p>
       <ul>
-        <li>Спроектировал и написал на Rust сервис индексации on-chain событий из <b>Solana и EVM-сетей (Ethereum, BSC, Base)</b>: поток событий → разбор сделок → агрегация → API терминала; процессоры работают параллельно на асинхронных пайплайнах.</li>
-        <li>OHLCV-свечи и торговые метрики в реальном времени (TimescaleDB); бэкенд скринера с фильтрацией и ранжированием токенов, интеграция Dexscreener.</li>
-        <li>REST API и WebSocket-стримы для терминала.</li>
+        <li>Спроектировал архитектуру платёжной платформы и финансовое ядро на Rust: <b>double-entry ledger</b> с неизменяемым журналом проводок, раздельный учёт доступных и зарезервированных средств.</li>
+        <li>Спроектировал интеграции с Buvei (карты), Monetix (платежи) и Sumsub (KYC); жизненный цикл карточных операций — выпуск, пополнение, авторизации, холды, списания, возвраты.</li>
+        <li><b>Автоматическая сверка</b> с провайдерами и восстановление операций после сбоев; идемпотентная обработка платежей и вебхуков, защита от повторных списаний.</li>
+        <li>Тарифы, комиссии, лимиты и расчёт маржинальности; API-контракты приложения и админ-панели.</li>
       </ul>
-      <div class="tags"><span>Rust</span><span>Tokio</span><span>Solana</span><span>EVM</span><span>TimescaleDB</span></div>
+      <div class="tags"><span>Rust</span><span>PostgreSQL</span><span>OpenAPI</span><span>Webhooks</span><span>Telegram Mini App</span></div>
     </article>
 
     <article class="job">
@@ -189,6 +191,7 @@
       <dt>Архитектура</dt><dd>Торговые ядра, ликвидации, оракулы, событийные системы, микросервисы, миграции без даунтайма</dd>
       <dt>Бэкенд</dt><dd>Rust (Tokio), Go, TypeScript (NestJS), PostgreSQL, ClickHouse, TimescaleDB, Redis, Kafka, RabbitMQ</dd>
       <dt>Блокчейн</dt><dd>Solana, EVM (Ethereum, BSC, Base), Cosmos; Solidity, Foundry; индексация, proof of reserves</dd>
+      <dt>FinTech и платежи</dt><dd>Card issuing, карточный процессинг, интеграции с PSP, double-entry ledger, reconciliation, KYC, управление балансами, холды, комиссии, идемпотентность финансовых операций</dd>
       <dt>Инфраструктура</dt><dd>AWS EKS, Kubernetes, Pulumi, Argo CD, CI/CD, Prometheus, Grafana, Loki</dd>
       <dt>ИИ</dt><dd>MCP-серверы для ИИ-агентов, ИИ-инструменты в разработке</dd>
     </dl>

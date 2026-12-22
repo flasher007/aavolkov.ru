@@ -71,6 +71,7 @@
       <li>Built three teams from scratch: <b>10 engineers</b> at AgentDex (hired every one personally), 8 at an NFT marketplace, 4 at Pichains.io.</li>
       <li>Led the migration of trading from a Go engine to a Rust core <b>with zero downtime</b>.</li>
       <li><b>5× faster</b> order book processing (ZeusTrade); database cut from <b>300 GB to 3 GB</b> (Unspent.io).</li>
+      <li>Designed the financial core of a virtual card platform: <b>double-entry ledger</b>, automated balance reconciliation, protection against double charges.</li>
     </ul>
     <p>10+ years in software engineering, in blockchain since 2017. Grew from developer to CTO.</p>
   </section>
@@ -99,17 +100,18 @@
 
     <article class="job">
       <div class="job-head">
-        <div class="job-company">Meme &amp; social trading</div>
+        <div class="job-company">RiseCard</div>
         <div class="job-dates">Jul 2025 — Nov 2025</div>
       </div>
-      <div class="job-role">Tech Lead</div>
-      <p class="job-ctx">Memecoin trading terminal: charts, screener, streaming market data.</p>
+      <div class="job-role">Tech Lead / Senior Rust Engineer</div>
+      <p class="job-ctx">Fintech platform for issuing virtual bank cards, account top-ups and payment management via a Telegram Mini App.</p>
       <ul>
-        <li>Designed and built a Rust service that indexes on-chain events from <b>Solana and EVM chains (Ethereum, BSC, Base)</b>: event stream → trade parsing → aggregation → terminal API, with processors running in parallel on async pipelines.</li>
-        <li>Real-time OHLCV candles and trading metrics (TimescaleDB); screener backend with token filtering and ranking, Dexscreener integration.</li>
-        <li>REST API and WebSocket streams for the terminal.</li>
+        <li>Designed the payment platform architecture and the financial core in Rust: a <b>double-entry ledger</b> with an immutable journal, separate tracking of available and reserved funds.</li>
+        <li>Designed integrations with Buvei (cards), Monetix (payments) and Sumsub (KYC); card operation lifecycle — issuing, top-ups, authorizations, holds, captures, refunds.</li>
+        <li><b>Automated reconciliation</b> with providers and recovery after failures; idempotent processing of payments and webhooks, protection against double charges.</li>
+        <li>Tariffs, fees, limits and margin calculation; API contracts for the app and admin panel.</li>
       </ul>
-      <div class="tags"><span>Rust</span><span>Tokio</span><span>Solana</span><span>EVM</span><span>TimescaleDB</span></div>
+      <div class="tags"><span>Rust</span><span>PostgreSQL</span><span>OpenAPI</span><span>Webhooks</span><span>Telegram Mini App</span></div>
     </article>
 
     <article class="job">
@@ -189,6 +191,7 @@
       <dt>Architecture</dt><dd>Trading engines, liquidations, oracles, event-driven systems, microservices, zero-downtime migrations</dd>
       <dt>Backend</dt><dd>Rust (Tokio), Go, TypeScript (NestJS), PostgreSQL, ClickHouse, TimescaleDB, Redis, Kafka, RabbitMQ</dd>
       <dt>Blockchain</dt><dd>Solana, EVM (Ethereum, BSC, Base), Cosmos; Solidity, Foundry; indexing, proof of reserves</dd>
+      <dt>FinTech &amp; payments</dt><dd>Card issuing and processing, PSP integrations, double-entry ledger, reconciliation, KYC, balance management, holds, fees, idempotent financial operations</dd>
       <dt>Infrastructure</dt><dd>AWS EKS, Kubernetes, Pulumi, Argo CD, CI/CD, Prometheus, Grafana, Loki</dd>
       <dt>AI</dt><dd>MCP servers for AI agents, AI tooling in development</dd>
     </dl>

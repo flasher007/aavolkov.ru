@@ -64,13 +64,14 @@
 
   <section class="section summary" id="summary">
     <h2 class="section-title">Обо мне</h2>
-    <p>Пишу на Rust торговые системы и блокчейн-инфраструктуру: торговые ядра perpetual DEX, исполнение ордеров и ликвидации, индексацию on-chain событий в Solana и EVM-сетях, рыночные данные в реальном времени.</p>
+    <p>Пишу на Rust торговые системы и блокчейн-инфраструктуру: торговые ядра perpetual DEX, исполнение ордеров и ликвидации, индексацию on-chain событий в Solana и EVM-сетях, рыночные данные в реальном времени, финансовое ядро платёжных платформ (double-entry ledger, сверка, идемпотентность).</p>
     <h3>Достижения</h3>
     <ul class="achievements">
       <li>Вывел perpetual DEX в продакшен за <b>2 месяца</b> — Base и Ethereum mainnet, залог в USDC.</li>
       <li>Спроектировал торговое ядро на Rust и перевожу на него торги с Go-движка <b>без остановки биржи</b>.</li>
       <li>Переписал исполнитель ордеров на Rust — обработка ордербука <b>в 5 раз быстрее</b>.</li>
       <li>Сократил базу мониторинга балансов с <b>300 ГБ до 3 ГБ</b>.</li>
+      <li>Спроектировал финансовое ядро платформы виртуальных банковских карт: <b>двойная запись</b>, автоматическая сверка балансов, защита от повторных списаний.</li>
     </ul>
     <p>10+ лет в разработке, в блокчейне с 2017 года. Был CTO, поэтому отвечаю не только за код, но и за эксплуатацию: метрики, разбор инцидентов, регламенты восстановления.</p>
   </section>
@@ -81,6 +82,7 @@
       <dt>Языки</dt><dd>Rust (Tokio, async), Go, TypeScript / Node.js (NestJS), Solidity; ранее PHP, Python</dd>
       <dt>Торговые системы</dt><dd>Исполнение ордеров, ордербук, ликвидации, mark price, ценовые оракулы, OHLCV-свечи, торговые метрики</dd>
       <dt>Блокчейн</dt><dd>Solana (Geyser gRPC, Anchor), EVM (Ethereum, BSC, Base), Cosmos; Foundry; индексация событий, мониторинг балансов, Merkle proof of reserves</dd>
+      <dt>FinTech и платежи</dt><dd>Card issuing, карточный процессинг, интеграции с PSP, double-entry ledger, reconciliation, KYC, управление балансами, холды, комиссии, идемпотентность финансовых операций</dd>
       <dt>Данные и очереди</dt><dd>PostgreSQL, TimescaleDB, ClickHouse, Redis, Kafka, RabbitMQ</dd>
       <dt>API</dt><dd>REST, WebSocket, JSON-RPC, gRPC, MCP</dd>
       <dt>Инфраструктура</dt><dd>Docker, Kubernetes (AWS EKS), Pulumi, Argo CD, CI/CD, Prometheus, Grafana, Loki</dd>
@@ -110,19 +112,22 @@
 
     <article class="job">
       <div class="job-head">
-        <div class="job-company">Meme &amp; social trading</div>
+        <div class="job-company">RiseCard</div>
         <div class="job-dates">июл 2025 — ноя 2025</div>
       </div>
-      <div class="job-role">Tech Lead</div>
-      <p class="job-ctx">Терминал для торговли мем-токенами: графики, скринер, потоковые рыночные данные.</p>
+      <div class="job-role">Tech Lead / Senior Rust Engineer</div>
+      <p class="job-ctx">Финтех-платформа для выпуска виртуальных банковских карт, пополнения счетов и управления платежами через Telegram Mini App.</p>
       <ul>
-        <li>Написал на Rust (Tokio) сервис индексации on-chain событий из <b>Solana и EVM-сетей (Ethereum, BSC, Base)</b>: поток событий → разбор сделок → агрегация → API терминала.</li>
-        <li>Обработка построена на асинхронных пайплайнах: независимые процессоры и агрегаторы работают параллельно, медленный этап не блокирует остальные.</li>
-        <li>Из потока сделок в реальном времени собираются <b>OHLCV-свечи</b> и торговые метрики токенов; временные ряды хранятся в TimescaleDB.</li>
-        <li>Бэкенд скринера: фильтрация и ранжирование токенов по рыночным показателям, Dexscreener как дополнительный источник данных.</li>
-        <li>REST API для запросов и WebSocket-стримы для графиков и скринера.</li>
+        <li>Спроектировал архитектуру платёжной платформы и финансовое ядро на Rust.</li>
+        <li>Разработал модель учёта на <b>двойной записи (double-entry ledger)</b>: неизменяемый журнал проводок, раздельный учёт доступных и зарезервированных средств.</li>
+        <li>Спроектировал интеграции с карточным провайдером Buvei, платёжным провайдером Monetix и системой верификации Sumsub (KYC).</li>
+        <li>Проработал жизненный цикл карточных операций: выпуск и пополнение карт, авторизации, холды, списания, возвраты, переводы между счетами.</li>
+        <li>Спроектировал <b>автоматическую сверку (reconciliation)</b> с внешними провайдерами, обработку расхождений и восстановление операций после сбоев.</li>
+        <li><b>Идемпотентная обработка</b> платежей и вебхуков, защита от повторных списаний и конкурентного изменения балансов.</li>
+        <li>Система тарифов, комиссий, транзакционных лимитов и расчёта маржинальности операций.</li>
+        <li>API-контракты пользовательского приложения и административной панели.</li>
       </ul>
-      <div class="tags"><span>Rust</span><span>Tokio</span><span>Solana</span><span>EVM</span><span>PostgreSQL</span><span>TimescaleDB</span><span>WebSocket</span></div>
+      <div class="tags"><span>Rust</span><span>PostgreSQL</span><span>REST API</span><span>OpenAPI</span><span>Webhooks</span><span>Telegram Mini App</span></div>
     </article>
 
     <article class="job">

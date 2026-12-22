@@ -1,93 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alexandr Volkov</title>
-  <link rel="stylesheet" href="src/scripts/libs/accordion/accordion.css" />
-  <link rel="stylesheet" href="src/styles/style.css">
+  <title>Александр Волков — резюме</title>
+  <meta name="description" content="Александр Волков — CTO и Senior Rust / Blockchain Engineer. Резюме в двух версиях.">
+  <link rel="canonical" href="https://aavolkov.ru/">
+  <link rel="alternate" hreflang="ru" href="https://aavolkov.ru/">
+  <link rel="alternate" hreflang="en" href="https://aavolkov.ru/en/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234338ca'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>AV</text></svg>">
+  <link rel="stylesheet" href="/cv/assets/cv.css">
 </head>
-
 <body>
-  <header>
-    <div class="header">
-      <div class="container header">
-        <div class="logo"><a href="#main" class="scrollLink">Главная</a></div>
-        <nav>
-          <ul class="menu">
-            <li class="menu__item"> <a href="#experience" class="scrollLink">Опыт работы</a></li>
-          
-    
-          </ul>
-          <div class="burger">
-            <span></span>
-          </div>
-        </nav>
-      </div>
+  <div class="switch landing-lang" role="navigation" aria-label="Язык">
+    <a href="/" aria-current="page" lang="ru">RU</a>
+    <a href="/en/" lang="en">EN</a>
+  </div>
+  <main class="landing">
+    <h1>Александр Волков</h1>
+    <p class="lead">Торговые системы, perpetual DEX и блокчейн-инфраструктура. Rust, Go, TypeScript. 10+ лет в разработке.</p>
+    <div class="choose">
+      <a href="/cv/cto/"><span class="k">CTO</span><span class="t">Технический директор</span><span class="d">Команды с нуля, архитектура, запуск продуктов в продакшен</span></a>
+      <a href="/cv/dev/"><span class="k">Dev</span><span class="t">Senior Rust / Blockchain Engineer</span><span class="d">Торговые ядра, индексеры, DeFi-бэкенд</span></a>
     </div>
-  </header>
-  <main>
-
-
-    <!-- MAIN -->
-
-    <!-- BIO -->
-    <div class="main_info" id="main">
-      <div class="container">
-        <div class="bio">
-          <div class="bio_title">Волков <br> Александр <br> Александрович</div>
-          <div class="bio_socials">
-            
-          </div>
-        </div>
-
-
-        <!-- IAM -->
-        <div class="iam">
-          <div class="iam_rank">Senior Blockchain Developer</div>
-          <div class="iam_photo">
-          </div>
-        </div>
-      </div>
-    </div>
-    <div class="container">
-
-      
-    </div>
+    <address class="cv-contacts">
+      <a href="https://t.me/cryptovolk">t.me/cryptovolk</a><span class="sep">|</span>
+      <a href="https://github.com/flasher007">github.com/flasher007</a>
+    </address>
   </main>
-  <footer>
-    <div class="container">
-      <div class="footer">
-        <div class="footer_copywriter">© 2022 Alex Volkov. All Rights Reserved </div>
-        <div class="footer_socials">
-          
-    
-          
-        </div>
-      </div>
-    </div>
-  </footer>
-  <script src="src/scripts/libs/jquery.js"></script>
-  <script src="src/scripts/libs/accordion/accordion.min.js"></script>
-  <script>
-    jQuery(document).ready(function ($) {
-      $("#my-accordion").accordionjs({ activeIndex: false });
-    });
-  </script>
-  <script>
-    $(document).ready(function () {
-      $("a.scrollLink").click(function (event) {
-        document.querySelector('.burger').classList.remove('open')
-        document.querySelector('.menu').classList.remove('open')
-        document.querySelector('body').classList.remove('open')
-        event.preventDefault();
-        $("html, body").animate({ scrollTop: $($(this).attr("href")).offset().top - 100 }, 500);
-      });
-    });
-  </script>
-  <script src="src/scripts/main.js"></script>
 </body>
-
 </html>
