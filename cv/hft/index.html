@@ -67,6 +67,7 @@
     <p>Пишу на Rust торговые системы и блокчейн-инфраструктуру: торговые ядра perpetual DEX, исполнение ордеров и ликвидации, индексацию on-chain событий в Solana и EVM-сетях, рыночные данные в реальном времени.</p>
     <h3>Достижения</h3>
     <ul class="achievements">
+      <li>Спроектировал мультичейн-индексер на <b>16+ DEX-протоколов</b> в Solana и EVM и собственный CLOB-клиент Polymarket.</li>
       <li>Вывел perpetual DEX в продакшен за <b>2 месяца</b> — Base и Ethereum mainnet, залог в USDC.</li>
       <li>Спроектировал торговое ядро на Rust и перевожу на него торги с Go-движка <b>без остановки биржи</b>.</li>
       <li>Переписал исполнитель ордеров на Rust — обработка ордербука <b>в 5 раз быстрее</b>.</li>
@@ -80,8 +81,8 @@
     <dl class="skills">
       <dt>Языки</dt><dd>Rust (Tokio, async), Go, TypeScript / Node.js (NestJS), Solidity; ранее PHP, Python</dd>
       <dt>Торговые системы</dt><dd>Исполнение ордеров, ордербук, ликвидации, mark price, ценовые оракулы, OHLCV-свечи, торговые метрики</dd>
-      <dt>Блокчейн</dt><dd>Solana (Geyser gRPC, Anchor), EVM (Ethereum, BSC, Base), Cosmos; Foundry; индексация событий, мониторинг балансов, Merkle proof of reserves</dd>
-      <dt>Данные и очереди</dt><dd>PostgreSQL, TimescaleDB, ClickHouse, Redis, Kafka, RabbitMQ</dd>
+      <dt>Блокчейн</dt><dd>Solana (Yellowstone / Geyser gRPC, Anchor, Jupiter), EVM (Ethereum, BSC, Base), Cosmos; Polymarket CLOB (EIP-712), Hyperliquid; Foundry; индексация событий, мониторинг балансов, Merkle proof of reserves</dd>
+      <dt>Данные и очереди</dt><dd>PostgreSQL, ClickHouse, Redis (RedisTimeSeries), Kafka, RabbitMQ</dd>
       <dt>API</dt><dd>REST, WebSocket, JSON-RPC, gRPC, MCP</dd>
       <dt>Инфраструктура</dt><dd>Docker, Kubernetes (AWS EKS), Pulumi, Argo CD, CI/CD, Prometheus, Grafana, Loki</dd>
     </dl>
@@ -114,17 +115,21 @@
         <div class="job-company">Meme &amp; social trading</div>
         <div class="job-dates">июл 2025 — ноя 2025</div>
       </div>
-      <div class="job-role">Tech Lead</div>
-      <p class="job-ctx">Терминал для торговли мем-токенами: графики, скринер, потоковые рыночные данные.</p>
+      <div class="job-role">Tech Lead / Senior Rust Engineer</div>
+      <p class="job-ctx">Мультичейн-терминал для торговли мем-токенами и предикшн-маркетами. Команда из 6 человек: 3 бэкенд-разработчика, 2 фронтенд-разработчика, DevOps. Два сервиса на Rust: индексер и бэкенд терминала, ~150 тыс. строк.</p>
       <ul>
-        <li>Индексирую on-chain сделки в <b>Solana и EVM-сетях (Ethereum, BSC, Base)</b>: поток событий → разбор свопов → агрегация → API терминала.</li>
-        <li>Построил обработку на асинхронных пайплайнах Tokio: процессоры и агрегаторы работают параллельно, медленный этап не блокирует остальные.</li>
-        <li>Собираю из потока сделок <b>OHLCV-свечи</b> и торговые метрики токенов в реальном времени.</li>
-        <li>Сделал бэкенд скринера: фильтрация и ранжирование токенов по рыночным показателям, Dexscreener как дополнительный источник.</li>
-        <li>Отдаю рыночные данные через REST и WebSocket-стримы для графиков и скринера.</li>
-        <li>Оптимизировал хранение и агрегацию больших объёмов блокчейн-данных в TimescaleDB.</li>
+        <li>Спроектировал мультичейн-индексер: Solana через <b>Yellowstone gRPC</b>, EVM (Ethereum, BSC, Base) через WebSocket и HTTP; декодирование <b>10 протоколов Solana</b> (Pump.fun, PumpSwap, Raydium AMM v4 / CPMM / CLMM / LaunchLab, Meteora DBC / DAMM v1 / v2) и <b>6 семейств EVM DEX</b> (Uniswap V2–V4, PancakeSwap V2–V4, Aerodrome, Four.meme).</li>
+        <li>Свечи по <b>10 таймфреймам</b> — от каждой сделки до 24h — на lock-free атомиках с CAS-обновлением high/low; рассылка по WebSocket заранее сериализованными пакетами.</li>
+        <li>Реорги EVM: подтверждение через 3 блока, пересборка свечей с реорганизованного блока, дедупликация логов в окне 256 блоков; после рестарта — replay Solana с заданного слота.</li>
+        <li>Пакетная запись в Postgres — до 500 записей или раз в 50 мс, UNNEST-upsert, backpressure и деградационный режим при заполнении очереди.</li>
+        <li>Аналитика токенов против манипуляций: снайперы, бандлеры, инсайдеры, детектор накрученного объёма, доля топ-10 холдеров; тренды и surge-рейтинги по окнам 5m–24h.</li>
+        <li>Исполнение: свопы Solana через Jupiter с отправкой через staked-соединения (0slot), чаевыми и приоритетными комиссиями, защитой от MEV; собственный swap router для EVM; лимитные ордера по капитализации.</li>
+        <li><b>Polymarket</b>: собственный CLOB-клиент — подпись ордеров EIP-712 для CTF и Neg-Risk Exchange, HMAC-аутентификация; поток лучших цен по исходам через WebSocket с шардированием по 500 активов на соединение; расчёт исходов закрытых рынков.</li>
+        <li>Бэкенд терминала: ~68 методов WebSocket API, 32 типа событий, 36 REST-маршрутов; шина с однократной сериализацией и очередью 8192 сообщения на клиента — медленный клиент не тормозит остальных.</li>
+        <li>Аналитика трейдеров <b>Hyperliquid</b> в реальном времени: кривые P&amp;L, винрейт, просадка, риск-скор, ликвидации; кошельки через Privy, кросс-чейн переводы через Relay, отслеживание кошельков и X-аккаунтов.</li>
+        <li>~550 тестов; деплой в Kubernetes (Helm, HPA).</li>
       </ul>
-      <div class="tags"><span>Rust</span><span>Tokio</span><span>Solana</span><span>EVM</span><span>TimescaleDB</span><span>PostgreSQL</span><span>WebSocket</span></div>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>Yellowstone gRPC</span><span>Solana</span><span>EVM</span><span>Polymarket CLOB</span><span>Hyperliquid</span><span>PostgreSQL</span><span>Redis</span><span>Axum</span><span>Kubernetes</span></div>
     </article>
 
     <article class="job">

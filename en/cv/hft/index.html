@@ -67,6 +67,7 @@
     <p>I build trading systems and blockchain infrastructure in Rust: perpetual DEX trading engines, order execution and liquidations, on-chain event indexing across Solana and EVM chains, and real-time market data.</p>
     <h3>Achievements</h3>
     <ul class="achievements">
+      <li>Designed a multichain indexer covering <b>16+ DEX protocols</b> across Solana and EVM, plus a custom Polymarket CLOB client.</li>
       <li>Took a perpetual DEX to production in <b>2 months</b> — Base and Ethereum mainnet, USDC collateral.</li>
       <li>Designed a Rust trading engine and am migrating trading to it from the Go engine <b>with zero downtime</b>.</li>
       <li>Rewrote the order executor in Rust — <b>5× faster</b> order book processing.</li>
@@ -80,8 +81,8 @@
     <dl class="skills">
       <dt>Languages</dt><dd>Rust (Tokio, async), Go, TypeScript / Node.js (NestJS), Solidity; previously PHP, Python</dd>
       <dt>Trading systems</dt><dd>Order execution, order books, liquidations, mark price, price oracles, OHLCV candles, trading metrics</dd>
-      <dt>Blockchain</dt><dd>Solana (Geyser gRPC, Anchor), EVM (Ethereum, BSC, Base), Cosmos; Foundry; event indexing, balance monitoring, Merkle proof of reserves</dd>
-      <dt>Data &amp; messaging</dt><dd>PostgreSQL, TimescaleDB, ClickHouse, Redis, Kafka, RabbitMQ</dd>
+      <dt>Blockchain</dt><dd>Solana (Yellowstone / Geyser gRPC, Anchor, Jupiter), EVM (Ethereum, BSC, Base), Cosmos; Polymarket CLOB (EIP-712), Hyperliquid; Foundry; event indexing, balance monitoring, Merkle proof of reserves</dd>
+      <dt>Data &amp; messaging</dt><dd>PostgreSQL, ClickHouse, Redis (RedisTimeSeries), Kafka, RabbitMQ</dd>
       <dt>APIs</dt><dd>REST, WebSocket, JSON-RPC, gRPC, MCP</dd>
       <dt>Infrastructure</dt><dd>Docker, Kubernetes (AWS EKS), Pulumi, Argo CD, CI/CD, Prometheus, Grafana, Loki</dd>
     </dl>
@@ -114,17 +115,21 @@
         <div class="job-company">Meme &amp; social trading</div>
         <div class="job-dates">Jul 2025 — Nov 2025</div>
       </div>
-      <div class="job-role">Tech Lead</div>
-      <p class="job-ctx">Memecoin trading terminal: charts, screener, streaming market data.</p>
+      <div class="job-role">Tech Lead / Senior Rust Engineer</div>
+      <p class="job-ctx">Multichain trading terminal for memecoins and prediction markets. Team of 6: 3 backend engineers, 2 frontend engineers, DevOps. Two Rust services — indexer and terminal backend, ~150k lines.</p>
       <ul>
-        <li>Index on-chain trades across <b>Solana and EVM chains (Ethereum, BSC, Base)</b>: event stream → swap parsing → aggregation → terminal API.</li>
-        <li>Built processing on Tokio async pipelines: processors and aggregators run in parallel, so one slow stage does not block the rest.</li>
-        <li>Build real-time <b>OHLCV candles</b> and token trading metrics from the trade stream.</li>
-        <li>Built the screener backend: token filtering and ranking by market indicators, Dexscreener as an additional source.</li>
-        <li>Serve market data via REST and WebSocket streams for charts and the screener.</li>
-        <li>Optimized storage and aggregation of large blockchain data volumes in TimescaleDB.</li>
+        <li>Designed a multichain indexer: Solana via <b>Yellowstone gRPC</b>, EVM (Ethereum, BSC, Base) via WebSocket and HTTP; decoding of <b>10 Solana protocols</b> (Pump.fun, PumpSwap, Raydium AMM v4 / CPMM / CLMM / LaunchLab, Meteora DBC / DAMM v1 / v2) and <b>6 EVM DEX families</b> (Uniswap V2–V4, PancakeSwap V2–V4, Aerodrome, Four.meme).</li>
+        <li>Candles on <b>10 timeframes</b> — from per-trade to 24h — built on lock-free atomics with CAS high/low updates; streamed over WebSocket as pre-serialized batches.</li>
+        <li>EVM reorg handling: 3-block confirmation, candle rebuild from the reorged block, log dedup within a 256-block window; Solana replay from a given slot after restart.</li>
+        <li>Batched Postgres writes — up to 500 rows or every 50 ms, UNNEST upserts, backpressure and a degraded mode when the queue fills up.</li>
+        <li>Anti-manipulation token analytics: snipers, bundlers, insiders, botted-volume detection, top-10 holder share; trending and surge rankings over 5m–24h windows.</li>
+        <li>Execution: Solana swaps via Jupiter sent through staked connections (0slot) with tips, priority fees and MEV protection; custom EVM swap router; limit orders triggered by market cap.</li>
+        <li><b>Polymarket</b>: custom CLOB client — EIP-712 order signing for CTF and Neg-Risk Exchange, HMAC request auth; best bid/ask stream per outcome over WebSocket, sharded at 500 assets per connection; settlement of closed markets.</li>
+        <li>Terminal backend: ~68 WebSocket API methods, 32 event types, 36 REST routes; a bus that serializes each message once, with an 8,192-message queue per client so a slow client never stalls the rest.</li>
+        <li>Real-time <b>Hyperliquid</b> trader analytics: P&amp;L curves, win rate, drawdown, risk score, liquidations; Privy wallets, Relay cross-chain transfers, wallet and X account tracking.</li>
+        <li>~550 tests; deployed to Kubernetes (Helm, HPA).</li>
       </ul>
-      <div class="tags"><span>Rust</span><span>Tokio</span><span>Solana</span><span>EVM</span><span>TimescaleDB</span><span>PostgreSQL</span><span>WebSocket</span></div>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>Yellowstone gRPC</span><span>Solana</span><span>EVM</span><span>Polymarket CLOB</span><span>Hyperliquid</span><span>PostgreSQL</span><span>Redis</span><span>Axum</span><span>Kubernetes</span></div>
     </article>
 
     <article class="job">
