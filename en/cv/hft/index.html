@@ -54,7 +54,7 @@
 <main class="sheet">
   <header class="cv-header">
     <h1>Aleksandr Volkov</h1>
-    <p class="cv-title">Senior Rust Engineer | DeFi &amp; Trading Systems | Solana / EVM</p>
+    <p class="cv-title">Senior Rust Engineer | HFT &amp; Trading Systems | Solana / EVM</p>
     <address class="cv-contacts">
       <span>Russia / Dubai</span><span class="sep">|</span>
       <a href="https://t.me/cryptovolk">t.me/cryptovolk</a><span class="sep">|</span>
@@ -98,14 +98,15 @@
       <div class="job-role">CTO (hands-on)</div>
       <p class="job-ctx">Decentralized perpetual futures exchange. Base and Ethereum mainnet, USDC collateral.</p>
       <ul>
-        <li>Shipped the MVP on a Go trading engine to production in <b>2 months</b>.</li>
-        <li>Designed a new Rust trading engine and lead its development. Key trading scenarios are covered by automated tests; trading moves off the Go engine in stages, <b>with zero downtime</b>.</li>
+        <li>Took the exchange to production in <b>2 months</b> on a Go trading engine: order book, matching, mark price calculation.</li>
+        <li>Design and build a new Rust trading engine; key trading scenarios are covered by automated tests.</li>
+        <li>Migrate trading from the Go engine to Rust in stages, <b>with zero downtime</b>.</li>
+        <li>Fixed production failures in the trading path: Kafka event processing, order book data consistency, mark price calculation, memory exhaustion in the market data WebSocket gateway.</li>
+        <li>Wrote service and data recovery runbooks.</li>
         <li>Designed verifiable withdrawals: balance reconciliation, a <b>Merkle sum tree</b>, root published on-chain.</li>
-        <li>Investigated and fixed production failures: Kafka event processing, order book data and mark price calculation, memory exhaustion in the WebSocket gateway. Wrote service and data recovery runbooks.</li>
-        <li>An <b>MCP server</b> that connects AI trading agents to the exchange.</li>
-        <li>Infrastructure on AWS EKS with separate dev and prod clusters: Pulumi, Argo CD, Prometheus, Grafana, Loki.</li>
+        <li>Connected AI trading agents to the exchange via an <b>MCP server</b>.</li>
       </ul>
-      <div class="tags"><span>Rust</span><span>Go</span><span>Kafka</span><span>PostgreSQL</span><span>ClickHouse</span><span>Redis</span><span>Solidity</span><span>Foundry</span><span>Kubernetes</span></div>
+      <div class="tags"><span>Rust</span><span>Go</span><span>Kafka</span><span>WebSocket</span><span>PostgreSQL</span><span>ClickHouse</span><span>Redis</span><span>Solidity</span><span>AWS EKS</span></div>
     </article>
 
     <article class="job">
@@ -116,13 +117,14 @@
       <div class="job-role">Tech Lead</div>
       <p class="job-ctx">Memecoin trading terminal: charts, screener, streaming market data.</p>
       <ul>
-        <li>Built a Rust (Tokio) service that indexes on-chain events from <b>Solana and EVM chains (Ethereum, BSC, Base)</b>: event stream → trade parsing → aggregation → terminal API.</li>
-        <li>Processing runs on async pipelines: independent processors and aggregators work in parallel, so one slow stage does not block the rest.</li>
-        <li>Real-time <b>OHLCV candles</b> and token trading metrics built from the trade stream; time series stored in TimescaleDB.</li>
-        <li>Screener backend: token filtering and ranking by market indicators, Dexscreener as an additional data source.</li>
-        <li>REST API for queries and WebSocket streams for charts and the screener.</li>
+        <li>Index on-chain trades across <b>Solana and EVM chains (Ethereum, BSC, Base)</b>: event stream → swap parsing → aggregation → terminal API.</li>
+        <li>Built processing on Tokio async pipelines: processors and aggregators run in parallel, so one slow stage does not block the rest.</li>
+        <li>Build real-time <b>OHLCV candles</b> and token trading metrics from the trade stream.</li>
+        <li>Built the screener backend: token filtering and ranking by market indicators, Dexscreener as an additional source.</li>
+        <li>Serve market data via REST and WebSocket streams for charts and the screener.</li>
+        <li>Optimized storage and aggregation of large blockchain data volumes in TimescaleDB.</li>
       </ul>
-      <div class="tags"><span>Rust</span><span>Tokio</span><span>Solana</span><span>EVM</span><span>PostgreSQL</span><span>TimescaleDB</span><span>WebSocket</span></div>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>Solana</span><span>EVM</span><span>TimescaleDB</span><span>PostgreSQL</span><span>WebSocket</span></div>
     </article>
 
     <article class="job">
@@ -133,11 +135,12 @@
       <div class="job-role">CTO</div>
       <p class="job-ctx">Perpetual DEX. Team of 5.</p>
       <ul>
-        <li>Designed the microservice architecture and wrote the core services: order execution, liquidations, price oracles.</li>
-        <li>Rewrote the order executor in Rust (Tokio) — <b>5× faster</b> order book processing.</li>
-        <li>Eliminated system outages; set up RabbitMQ, PostgreSQL, metrics and CI/CD.</li>
+        <li>Built the order execution service and rewrote it in Rust (Tokio) — <b>5× faster</b> order book processing.</li>
+        <li>Built the position liquidation service.</li>
+        <li>Built the price oracle service.</li>
+        <li>Connected trading services via RabbitMQ; added metrics and eliminated system outages.</li>
       </ul>
-      <div class="tags"><span>Rust</span><span>Tokio</span><span>NestJS</span><span>RabbitMQ</span><span>PostgreSQL</span></div>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>RabbitMQ</span><span>PostgreSQL</span><span>NestJS</span></div>
     </article>
 
     <article class="job">
@@ -146,10 +149,11 @@
         <div class="job-dates">Jan 2025 — May 2025</div>
       </div>
       <div class="job-role">Blockchain Engineer</div>
-      <p class="job-ctx">Trading tools and backend on Solana.</p>
+      <p class="job-ctx">Trading bots and backend on Solana.</p>
       <ul>
-        <li>Memecoin trading bot: transaction stream via <b>Geyser gRPC</b>, new token discovery via Dexscreener, scam filtering via RugCheck.</li>
-        <li>Backend for a Solana project (NDA): program data parsing with Anchor, rewards system, API.</li>
+        <li>Built a Rust trading bot for Solana memecoins on a <b>Geyser gRPC</b> transaction stream.</li>
+        <li>Discover new tokens via Dexscreener and filter out scams via RugCheck before entering a trade.</li>
+        <li>Built a backend for a Solana project (NDA): program data parsing with Anchor, rewards system, API.</li>
       </ul>
       <div class="tags"><span>Rust</span><span>Solana</span><span>Geyser gRPC</span><span>Anchor</span><span>RabbitMQ</span></div>
     </article>
@@ -161,48 +165,24 @@
       </div>
       <div class="job-role">Senior Blockchain Engineer</div>
       <ul>
+        <li>Rewrote balance monitoring for <b>Ethereum, Solana and Cosmos</b> in Rust: event subscriptions, async processing.</li>
         <li>Migrated the system from a monolith to microservices.</li>
-        <li>Rewrote balance monitoring for <b>Ethereum, Solana and Cosmos</b> in Rust.</li>
-        <li>Redesigned the storage schema: database reduced from <b>300 GB to 3 GB</b>, lowering costs.</li>
-        <li>Async processing, subscriptions, REST and WebSocket APIs.</li>
+        <li>Redesigned the storage schema: database reduced from <b>300 GB to 3 GB</b>.</li>
+        <li>Serve data via REST and WebSocket APIs.</li>
       </ul>
-      <div class="tags"><span>Rust</span><span>Tokio</span><span>NestJS</span><span>ClickHouse</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span></div>
+      <div class="tags"><span>Rust</span><span>Tokio</span><span>ClickHouse</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span></div>
     </article>
 
     <article class="job">
       <div class="job-head">
-        <div class="job-company">NFT marketplace</div>
-        <div class="job-dates">Feb 2022 — Jun 2022</div>
-      </div>
-      <div class="job-role">CTO</div>
-      <p class="job-ctx">NFT marketplace for museums and artists.</p>
-      <ul>
-        <li>Built an 8-person team, wrote the specification, designed the microservice architecture, developed the backend.</li>
-      </ul>
-      <div class="tags"><span>NestJS</span><span>PostgreSQL</span><span>Redis</span><span>RabbitMQ</span></div>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <div class="job-company">YAY Games</div>
-        <div class="job-dates">Nov 2021 — Mar 2022</div>
-      </div>
-      <div class="job-role">Senior Node.js Developer</div>
-      <ul>
-        <li>IGO launchpad dashboard; API for the Bold Point game dashboard.</li>
-        <li>NFT marketplace: smart contract integration, order processing workers.</li>
-      </ul>
-    </article>
-
-    <article class="job">
-      <div class="job-head">
-        <div class="job-company">Pichains.io &amp; own projects</div>
+        <div class="job-company">Own projects, Pichains.io</div>
         <div class="job-dates">Apr 2021 — Nov 2021</div>
       </div>
-      <div class="job-role">Project Lead, Node.js Developer</div>
+      <div class="job-role">Project Lead, Developer</div>
       <ul>
-        <li>Pichains.io — a universal blockchain API gateway: JSON-RPC over HTTPS, requests and subscriptions. Idea, implementation, MVP launch.</li>
-        <li>Multi-threaded IDO bot for Uniswap and PancakeSwap: waits for liquidity, buys, monitors price, takes profit automatically.</li>
+        <li>Built a multi-threaded <b>IDO sniper bot</b> for Uniswap and PancakeSwap: waits for token liquidity to appear and buys immediately.</li>
+        <li>The bot tracks price after entry and takes profit automatically at 2× and 3×.</li>
+        <li>Launched Pichains.io — a blockchain API gateway: JSON-RPC over HTTPS, requests and subscriptions.</li>
       </ul>
     </article>
   </section>
@@ -210,29 +190,24 @@
   <section class="section early">
     <h2 class="section-title">Earlier Experience</h2>
     <article class="job">
-      <div class="job-head"><div class="job-company">Mir Dannykh IT</div><div class="job-dates">Nov 2020 — Apr 2021</div></div>
-      <div class="job-role">Senior Node.js Developer</div>
-      <p>Marketplace on NestJS and Hyperledger.</p>
+      <div class="job-head"><div class="job-company">YAY Games · NFT marketplace</div><div class="job-dates">Nov 2021 — Jun 2022</div></div>
+      <div class="job-role">Senior Node.js Developer · CTO</div>
+      <p>NFT marketplaces: smart contract integration, order processing workers; IGO launchpad. At the NFT marketplace, built an 8-person team and designed the architecture.</p>
     </article>
     <article class="job">
-      <div class="job-head"><div class="job-company">Crypto wallet</div><div class="job-dates">Jul 2020 — Nov 2020</div></div>
+      <div class="job-head"><div class="job-company">Crypto wallet · Mir Dannykh IT</div><div class="job-dates">Jul 2020 — Apr 2021</div></div>
       <div class="job-role">Senior Node.js Developer</div>
-      <p>Integrated <b>30+ blockchains</b>: nodes in Docker, node API clients, wallet generation, balances, tokens, transaction history, sending funds. ALGO, BNB, BCH, Cardano, Cosmos, Polkadot, Monero, Ripple, Tezos, Tron, Stellar and more.</p>
+      <p>Integrated <b>30+ blockchains</b>: nodes in Docker, wallet generation, balances, tokens, transactions, sending funds. Marketplace on NestJS and Hyperledger.</p>
     </article>
     <article class="job">
       <div class="job-head"><div class="job-company">Programmny Produkt</div><div class="job-dates">Aug 2018 — Jul 2020</div></div>
       <div class="job-role">Node.js Developer</div>
-      <p>ZEC, XMR, EOS and other wallet integrations over JSON-RPC, deposits and withdrawals; trading platform (Node.js, React, PostgreSQL); wallet tests with Jest; APIs on NestJS, TypeORM, MongoDB.</p>
+      <p>Trading platform (Node.js, React, PostgreSQL); ZEC, XMR, EOS and other wallets over JSON-RPC, deposits and withdrawals.</p>
     </article>
     <article class="job">
-      <div class="job-head"><div class="job-company">The Token Fund</div><div class="job-dates">Jun 2017 — Jul 2018</div></div>
-      <div class="job-role">Lead Backend Developer</div>
-      <p>Investor dashboard, Bitcoin and Ethereum payment processing, web3, Truffle. PHP/Laravel, Node.js, Python.</p>
-    </article>
-    <article class="job">
-      <div class="job-head"><div class="job-company">VseMayki.ru</div><div class="job-dates">Mar 2016 — Jun 2017</div></div>
-      <div class="job-role">PHP Developer</div>
-      <p>Microservices on Yii2 and Laravel: file manager service, catalog prototype.</p>
+      <div class="job-head"><div class="job-company">The Token Fund · VseMayki.ru</div><div class="job-dates">Mar 2016 — Jul 2018</div></div>
+      <div class="job-role">Lead Backend Developer · PHP Developer</div>
+      <p>Bitcoin and Ethereum payment processing, web3; microservices on Yii2 and Laravel.</p>
     </article>
   </section>
 
